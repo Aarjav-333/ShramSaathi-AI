@@ -1,30 +1,22 @@
 # Implementation status
 
-Authoritative requirement-by-requirement memory: [PROJECT_TRACKER.md](PROJECT_TRACKER.md). Actual execution/failure history: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Authoritative requirements: [PROJECT_TRACKER.md](PROJECT_TRACKER.md). Actual failures and results: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ## Completed and executed
 
-- FastAPI/SQLite ledger, validated confirmation, daily/hourly/piece calculations, allocation/credit/employer isolation, idempotency, corrections.
-- React five-screen interface, real voice integrations with manual fallback, 14 multilingual extraction fixtures, grounded enquiries.
-- Multilingual templates, approved copy/share, actual grievance PDF and content matching.
-- Audit chain and financial snapshot checks, cached offline interface, IndexedDB confirmed manual queue and retry.
-- Clean Docker build, startup without .env or keys, actual frontend on 3000, volume persistence after restart.
-- 29 Linux backend tests, 4 frontend tests and 14 browser workflow checks in the initial full pass. Subsequent security/packaging retests are recorded in TEST_REPORT.
+- Five-screen React application, validated wage ledger, confirmation, daily/hourly/piece rates, payment allocation, corrections, idempotency and audit.
+- Fourteen multilingual extraction fixtures, grounded enquiries, five payment templates, actual PDF generation.
+- Offline confirmed manual queue, cached interface, reconnection/retry and PWA files.
+- Docker no-key/no-.env clean build, port 3000, volume persistence; final image 30 backend tests passed; four frontend tests and 14 local browser checks passed.
+- Public GitHub repository with meaningful commits: https://github.com/Aarjav-333/ShramSaathi-AI.
+- Public Vercel deployment: https://shramsaathi-ai.vercel.app, using Hobby and Neon Free only. Real hosted DB smoke, public HTTP workflow, 14 public browser checks and actual redeploy persistence passed.
+- Actual ten-slide PDF, finalized editable PPTX/HTML, screenshots and 170-second real-UI MP4 with disclosed typed transcript fallback and synthetic narration.
 
-## Implemented but requiring manual verification
+## Manual, unverified or deferred
 
-- Human microphone recognition, regional accent/language accuracy, spoken confirmation and real installed voice output.
-- Live Sarvam/Gemini calls with valid account keys; fallback behavior is tested.
-- PWA installation on physical devices.
-
-## Submission work in progress
-
-- Git commits, secret/history scan and authorized public publication.
-- Actual PDF/PPTX pitch deck, scene-by-scene demo assets and any genuine screen recording.
-- Final links/checklist and optional hosting configuration.
-
-## Deferred or conditional
-
-- Real offline audio retention, multi-profile/PIN/analytics/authentication.
-- Public hosting and YouTube upload depend on account access and authorization.
-- No real-worker security or legally verified evidence claim.
+- Genuine microphone recognition, spoken confirmation and synthesis listening on a physical device.
+- Optional Sarvam/Gemini live calls: no keys configured and no paid services enabled.
+- PWA installation on physical devices; broad language/dialect and accessibility user testing.
+- YouTube upload: no authorized account/tool; manual upload instructions supplied. Replace typed fallback scenes with real microphone footage before claiming a live voice demo.
+- Offline audio retention, multi-profile/PIN/analytics/comprehensive auth are deferred. Public deployment is shared fictional data only.
+- Vercel automatic GitHub link failed; deployment works through CLI. Final submission commit/push is being completed; all public automated acceptance checks passed.

@@ -1,6 +1,6 @@
 # Submission checklist
 
-State: working local prototype and pitch assets verified. External publication/hosting and genuine microphone video have outstanding steps. Read PROJECT_TRACKER.md and docs/TEST_REPORT.md for exact execution evidence.
+State: working local prototype and pitch assets verified. Public GitHub and free Vercel/Neon deployment exist; genuine microphone video and YouTube remain outstanding. Read PROJECT_TRACKER.md and docs/TEST_REPORT.md for exact execution evidence.
 
 | Requirement | Result / evidence |
 |---|---|
@@ -52,26 +52,26 @@ State: working local prototype and pitch assets verified. External publication/h
 | Backend-only keys / upload bounds / input validation | IMPLEMENTED; invalid type/signature/origin tests PASS |
 | Fictional single-user demo warning | PASS: UI and PDF visible |
 | Correct 2-day seed / third-day demo / reset | PASS: 1800/1000/800 then 2700/1500/1200 |
-| Secrets excluded / source and Git history scanned | PASS on initial two commits; rerun after final artifacts |
-| Meaningful staged commits | PASS: backend and frontend/deployment commits created; assets commit pending |
-| Public GitHub repository | AUTHORIZED by user; publication verification pending |
+| Secrets excluded / source and Git history scanned | PASS: deployment scan 88 files/79 historical blobs, zero findings; final artifact scan pending |
+| Meaningful staged commits | PASS: four meaningful stage commits through c0179f3; final artifact commit/push pending |
+| Public GitHub repository | PASS: https://github.com/Aarjav-333/ShramSaathi-AI verified PUBLIC |
 | Comprehensive README / architecture / test report | PRESENT, updated with actual results |
-| AGENTS / tracker / implementation status | PRESENT; final register reconciliation pending |
+| AGENTS / tracker / implementation status | PASS: all R01-R26 reconciled, final audit and manual gaps recorded |
 | <=3-minute narration and storyboard | PRESENT: complete 2:50 human recording script |
-| Actual MP4 | IN PROGRESS: automated real-UI fallback walkthrough, not live speech evidence |
+| Actual MP4 | PASS: actual generated MP4, 170 seconds; disclosed manual transcript fallback, not live speech evidence |
 | YouTube public/unlisted link | PENDING: authorized upload access unavailable; manual steps provided |
 | Ten-slide landscape pitch PDF | PASS: 10 pages, 960×540 pt, 4081 selectable characters |
 | Editable pitch source | PASS: PPTX finalized + HTML + builder source |
 | Actual screenshots and architecture | PASS: actual app screenshots and editable diagrams |
 | Credible cited market estimate | PASS: ILO/IHD 2024; proposed impact separated from outcomes |
 | Pitch visual QA | PASS: all ten PDF pages inspected; no observed clipping/overlap |
-| Optional live deployment | User now requests Vercel; blocked on fresh login + persistent backend decision |
-| Honest final links and blockers | PRESENT; final reconciliation still required |
+| Optional live deployment | PASS: Vercel Hobby + Neon Free; public HTTP/browser/mobile/PDF/offline and redeploy persistence verified |
+| Honest final links and blockers | PASS: observed GitHub/Vercel URLs; YouTube explicitly pending |
 
 ## Final actions before competition submission
 
-1. Complete and verify public GitHub publication.
+1. Push final deployment and documentation commit after secret scan.
 2. Record real Hindi/English microphone segments and listen to the full <=180-second video.
 3. Upload reviewed video to YouTube as public/unlisted and verify the URL signed out.
-4. Complete Vercel login and choose durable backend hosting; test the actual public URL.
+4. Public Vercel workflow and redeploy persistence are verified; keep free plans and fictional data only.
 5. Update all pending links and rerun source/history scan plus final requirements audit.

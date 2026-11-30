@@ -76,3 +76,10 @@
 - Final Docker startup smoke first raced startup and got a closed connection; no application assertion passed in that attempt. Added readiness wait to the execution sequence. `docker compose up -d --wait` then smoke **PASS**, 4.32s including readiness. Restart, readiness and persistence **PASS**, 8.25s.
 - Final MP4 reassembled with smaller subtitles; 170.00s verified and final frame visually reviewed. Actual narration listening and real speech replacement remain manual.
 
+
+## Public deployment acceptance completed
+- Actual public Edge browser run: **PASS, 14 checks**, no page errors. Same core/mobile/offline checks as local, with real public API and PDF, no speech stubs.
+- Repeated public HTTP smoke followed by actual Vercel production redeployment and persisted third-day totals check: **PASS**. URL: https://shramsaathi-ai.vercel.app.
+- Public desktop/mobile screenshots captured under ignored tmp/qa/vercel-screenshots. Full-page captures taken while scrolled may show fixed controls at their viewport offset; actual mobile overflow assertions pass.
+- Source/history scan before deployment commit c0179f3: **88 tracked files, 79 historical blobs, 0 findings**.
+- Remaining manual checks: human microphone recognition/confirmation, synthesis listening, physical PWA install, full final-video listening, real-voice footage replacement and YouTube upload. No paid API calls tested or configured.

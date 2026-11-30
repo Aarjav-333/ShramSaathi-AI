@@ -26,7 +26,7 @@ for s in segments:
         subtitles.append(f'{idx}\n{clock(s["start"]+j*step)} --> {clock(s["start"]+(j+1)*step)}\n{line.strip()}\n');idx+=1
 Path('tmp/video/subtitles.srt').write_text('\n'.join(subtitles),encoding='utf-8')
 Path('tmp/video/disclosure.txt').write_text('MANUAL TRANSCRIPT FALLBACK  |  Computer-generated narration  |  Live microphone verification pending',encoding='utf-8')
-filters.append("[0:v]scale=1600:900,drawbox=x=0:y=0:w=iw:h=35:color=0x154B45:t=fill,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':textfile='tmp/video/disclosure.txt':fontcolor=white:fontsize=19:x=(w-tw)/2:y=7,subtitles='tmp/video/subtitles.srt':force_style='FontName=Arial,FontSize=20,PrimaryColour=&H00FFFFFF,BackColour=&HAA154B45,BorderStyle=3,Outline=1,Shadow=0,MarginV=16'[video]")
+filters.append("[0:v]scale=1600:900,drawbox=x=0:y=0:w=iw:h=35:color=0x154B45:t=fill,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':textfile='tmp/video/disclosure.txt':fontcolor=white:fontsize=19:x=(w-tw)/2:y=7,subtitles='tmp/video/subtitles.srt':force_style='FontName=Arial,FontSize=12,PrimaryColour=&H00FFFFFF,BackColour=&HAA154B45,BorderStyle=3,Outline=1,Shadow=0,MarginV=16'[video]")
 command=inputs+['-filter_complex',';'.join(filters),'-map','[video]','-map','[audio]','-t','170','-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','submission/ShramSaathi_AI_Demo.mp4']
 subprocess.run(command,check=True)
 seconds=duration('submission/ShramSaathi_AI_Demo.mp4')

@@ -10,7 +10,7 @@ Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. 
 | R02 | P0 | Relational users/employers/work/payments/allocations/audit, constraints, paise | verified | models.py, database.py; SQLite suite + real Neon smoke |
 | R03 | P0 | Daily/hourly/piece calculations, partial/advance/lump payments, FIFO and scoped allocation, excess credit, corrections, idempotency | verified | services/ledger.py; arithmetic/allocation/idempotency/correction tests |
 | R04 | P0 | REST health/capabilities/dashboard/employers/work/payments/extract/assistant/voice/requests/grievance/sync/audit; consistent errors | verified | main.py; API suite and actual HTTP smoke; provider calls separately unverified |
-| R05 | P0 | Five responsive accessible screens, profile/language/status, large mic, feedback, loading/empty/error and manual fallback | verified | App.tsx/styles; local Edge workflow + five 390px screens; public regression pending |
+| R05 | P0 | Five responsive accessible screens, profile/language/status, large mic, feedback, loading/empty/error and manual fallback | verified | App.tsx/styles; local and public Edge workflows + five 390px screens passed |
 | R06 | P0 | Consent-based browser voice recognition/synthesis, actual capabilities, supported languages, spoken confirmation | implemented/unverified | useVoice.ts, VoiceBox; consent cancellation verified; real human recognition/synthesis/confirmation manual |
 | R07 | P0 | Deterministic multilingual extraction with all 14 supplied fixtures; missing/ambiguous fields; mixed speech, dates, nicknames | verified | extraction.py; 14 supplied fixtures + ambiguity/timezone/missing/alias tests; limited vocabulary |
 | R08 | P0 | Optional Sarvam STT/TTS/translation and Gemini JSON extraction; verify current docs, truthful fallback | implemented/unverified | integrations.py; current official contracts checked; no live keys configured; free fallback active |
@@ -19,19 +19,19 @@ Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. 
 | R11 | P0 | Accurate multilingual requests, preserve names/dates/amount, consented copy/share, no auto-send | verified | documents.py/templates; accurate Malayalam request + copy approval browser check; live Sarvam unverified |
 | R12 | P0 | WeasyPrint grievance, Indian fonts, all ledger details/witness/timestamp/audit/disclaimer, official verified Kerala assistance | verified | WeasyPrint Docker and FPDF2 Vercel adapter; real PDF text and rendered QA; official Kerala contact source |
 | R13 | P0 | Fictional Rahim Bengali Kochi, 1800/1000/800 seed, third day 2700/1500/1200, explicit reset | verified | ledger.seed/reset; actual 1800/1000/800 and 2700/1500/1200 checks |
-| R14 | P0 | Backend-only keys, validation, upload limits, no raw retention, consent, single-user warning, secret scans | verified within demo scope | upload/origin/input tests; no known dependency vulnerabilities; initial source/history scans; final scan pending; no auth |
+| R14 | P0 | Backend-only keys, validation, upload limits, no raw retention, consent, single-user warning, secret scans | verified within demo scope | upload/origin/input tests; no known dependency vulnerabilities; source/history scan: 88 files/79 historical blobs, zero findings; no auth |
 | R15 | P0 | Multi-stage production Docker, root compose, persistent volume, port 3000, health, SPA, no env/keys, clean actual build/restart | verified | Dockerfile/compose; clean no-cache build, no .env/no keys, port3000 health/SPA, restart persistence; latest image 30 tests |
 | R16 | P0 | Pytest/frontend unit/integration/browser/mobile/API failure/PDF/content/persistence tests, actual evidence | verified with manual gaps | 30 Linux backend tests, 4 frontend tests, 14 local browser checks; real microphone and devices pending |
 | R17 | P1 | Append-only canonical SHA256 audit, verify endpoint, correction events, attacker caveat | verified | ledger audit/verify; correction/hash/current-snapshot tampering tests; privileged rewrite caveat documented |
 | R18 | P1 | Manifest/service worker/cache/IndexedDB, confirmed manual offline queue, retry/idempotency/status, honest offline audio limitation | verified with manual gaps | service worker + IndexedDB; offline cached reload/queue/retry/reconnect passed; physical install unverified; audio deferred |
 | R19 | P2 | Multi-profile, PIN, analytics, comprehensive auth only after core stability | deferred | Single-user demo priority |
 | R20 | P0 | README architecture/setup/options/languages/demo/privacy/limitations/screenshots; IMPLEMENTATION_STATUS | verified | README/docs/screenshots present and current; deployment documentation now free Vercel/Neon |
-| R21 | P0 | Git ignore, staged meaningful commits, history/source scan, public repo prep and authorized publication | verified, final push pending | PUBLIC Aarjav-333/ShramSaathi-AI, three meaningful commits; final deployment/artifact commit and scan pending |
+| R21 | P0 | Git ignore, staged meaningful commits, history/source scan, public repo prep and authorized publication | verified, final artifacts push pending | PUBLIC Aarjav-333/ShramSaathi-AI; fourth deployment commit c0179f3; final artifacts push pending |
 | R22 | P0 | <=3 minute full narration/storyboard, repeatable data, optional actual recording MP4/subtitles and authorized YouTube upload | partially verified | 170-second actual UI MP4, narration/storyboard/scripts; disclosed manual fallback; genuine mic and YouTube pending |
 | R23 | P0 | Actual 10-slide 16:9 selectable-text PDF + editable PPTX/HTML, brand, cited market estimates, screenshots/architecture, visual QA | verified | submission PDF 10 pages 16:9, 4081 text characters, all pages visually inspected; finalized editable PPTX + HTML |
-| R24 | P1 | Docker-compatible optional deployment config HTTPS/disk/env/health; actual public tests only if authorized/access | deployed; verification ongoing | Vercel Hobby + Neon Free provisioned; actual HTTPS homepage/API and real hosted DB smoke pass; public SPA fix/retest pending |
+| R24 | P1 | Docker-compatible optional deployment config HTTPS/disk/env/health; actual public tests only if authorized/access | verified with manual gaps | Vercel Hobby + Neon Free; public HTTP + 14 browser checks PASS; actual redeploy persistence PASS; human mic manual |
 | R25 | P0 | submission files that actually exist, honest links and individual mandatory checklist, comprehensive final audit | partially verified | submission actual PDF/PPTX/HTML/MP4/checklist/links exist; no YouTube URL; final audit ongoing |
-| R26 | P0 | Persistent instructions/traceability/milestone/test/failure log, final engineering report and next steps | verified, ongoing | AGENTS/tracker/test report updated per milestone; failures retained; final state reconciliation ongoing |
+| R26 | P0 | Persistent instructions/traceability/milestone/test/failure log, final engineering report and next steps | verified, ongoing | AGENTS/tracker/test report updated per milestone; failures retained; final audit below; manual voice/YouTube gaps preserved |
 
 ## Execution log
 
@@ -118,3 +118,23 @@ Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. 
 - R22: full human narration/storyboard and actual-browser recording/narration/assembly scripts created. Recording underway, explicitly manual-transcript fallback with synthetic narration; genuine microphone sections still require the user.
 - R24: Vercel CLI 60.1.3 installed but token invalid. CLI device login pending; user given the returned authorization URL. Official Vercel docs confirm functions have read-only filesystem with temporary scratch; persistent SQLite cannot be moved unchanged. Asked user for Vercel frontend + durable Docker backend versus hosted-database adaptation. No public deployment invented.
 - R25: submission links/checklist created with honest pending entries. Next: publish reviewed GitHub files, finish labelled MP4, complete Vercel access/architecture when user responds, final audit.
+
+### M14 Public browser, redeploy persistence and final audit
+- R05/R09/R11/R12/R18/R24: actual public Edge workflow **PASS**, 14 checks, no page errors. Includes confirmation barrier, 2700/1500/1200 totals, grounded enquiry, Malayalam, message approval, PDF download, five 390px screens, consent cancellation, offline cached reload/queue/reconnect and duplicate prevention. Browser reports recognition/synthesis APIs present; no human speech test claimed.
+- R24: HTTP workflow repeated, then an actual production redeployment, then persisted third-day totals check **PASS**. Current verified URL https://shramsaathi-ai.vercel.app. Docker and hosted database remain separate fictional datasets.
+- R21: deployment commit c0179f3 created; scan of 88 tracked files and 79 historical blobs returned zero findings. Free Neon resource and Vercel Hobby verified; no billing, paid plans, paid trials or AI keys enabled.
+- R22: final MP4 170 seconds with real UI, synthetic narration and visible manual-input disclosure. Subtitle sizing refined and visually reviewed. No YouTube upload claimed.
+
+## Final requirement audit and handoff
+
+All R01-R26 rows were reconciled against the complete product/deployment/submission brief. Source, tests, Docker, docs, persistent tracker, public repository, public app, PDF/PPTX/HTML pitch and MP4 physically exist and have the execution evidence above. No critical financial/PDF flow remains a TODO. Hosted changes preserve the mandatory no-key/no-.env SQLite Docker path.
+
+Not fully complete or verified:
+- R06: human multilingual microphone recognition, spoken confirmation and actual synthesis listening require a real microphone/device. Consent cancellation and browser API availability are verified, not recognition accuracy.
+- R08: optional Sarvam/Gemini calls are implemented from verified docs but untested without keys. The free deployment uses browser/rules/templates and does not incur AI API charges.
+- R07/R10: deterministic phrase coverage is limited; broad dialects, arbitrary mixed speech and all nine intents through actual speech need user testing. Assistant response text is English.
+- R18: offline audio intentionally deferred under the brief's allowed manual-entry fallback. PWA install on physical devices unverified; cached interface/confirmed queue/retry verified.
+- R19/R14: authentication, multi-profile, PIN, analytics, app encryption and independent security/accessibility audit deferred. Public visitors share fictional Rahim data.
+- R22/R25: genuine-voice video sections and YouTube public/unlisted URL pending. Generated MP4 truthfully shows manual transcript input; it must not be represented as a live microphone demonstration. Manual recording/upload instructions are in docs/DEMO_STORYBOARD.md.
+- R24: automatic GitHub-to-Vercel linking failed; CLI deployment works. Free-tier quotas/cold starts apply. No real-worker production-security claim.
+- Final next action: finish final artifact/source scan and Git push; verify remote commit equality. Then human microphone review, replace video input scenes, upload to YouTube, update the remaining pending link.
