@@ -1,6 +1,7 @@
 # ShramSaathi AI
 
 ### Free on-device speech beta
+English now uses pinned `onnx-community/whisper-base.en`; other languages retain `onnx-community/whisper-tiny`. English first download is roughly 120 MB including runtime; a consent prompt appears before download. [Model documentation](https://huggingface.co/onnx-community/whisper-base.en). A larger model is not an accuracy guarantee. Optional captured-audio playback stays in tab memory only and requires explicit opt-in.
 If browser recognition is inaccurate, choose **Free on-device Whisper (beta)** in the speech engine selector. First use asks permission to download model/runtime files (tens of MB). Record, tap Stop, then wait for local transcription. Audio stays in memory on your device; no paid API is used. Downloaded model assets may be browser-cached. Processing can be slow and accuracy varies, especially across languages and accents; always review and correct the transcript. This does not replace confirmation before saving. Real prerecorded English inference has been tested; human microphone and multilingual accuracy remain unverified. Browser speech and manual input remain available.
 
 **Your Voice. Your Work. Your Rights.**

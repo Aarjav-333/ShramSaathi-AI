@@ -8,7 +8,7 @@ const {chromium}=require(path.join(process.env.RUNTIME_NODE_MODULES,'playwright'
  page.on('console',m=>console.log(m.text()));
  await page.goto(process.env.APP_URL||'http://127.0.0.1:4173');
  const asset=fs.readdirSync('frontend/dist/assets').find(n=>n.startsWith('localSpeech.worker-'));
- const bytes=fs.readFileSync('tmp/qa/speech-fixture.f32');
+ const bytes=fs.readFileSync(process.env.AUDIO_FIXTURE||'tmp/qa/speech-fixture.f32');
  const audio=Array.from(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4));
  const result=await page.evaluate(({asset,audio})=>new Promise((resolve,reject)=>{
   const worker=new Worker('/assets/'+asset,{type:'module'});
@@ -18,9 +18,10 @@ const {chromium}=require(path.join(process.env.RUNTIME_NODE_MODULES,'playwright'
    if(data.status==='ready')worker.postMessage({action:'transcribe',audio:new Float32Array(audio),language:'en-IN'});
    if(data.status==='complete'||data.status==='error'){clearTimeout(timer);worker.terminate();resolve(data);}
   };
-  worker.postMessage({action:'load'});
+  worker.postMessage({action:'load',language:'en-IN'});
  }),{asset,audio});
  console.log(JSON.stringify(result));
  if(result.status!=='complete'||!result.text)process.exitCode=1;
+ if(process.env.EXPECTED_TEXT&&!result.text?.toLowerCase().includes(process.env.EXPECTED_TEXT.toLowerCase()))process.exitCode=1;
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

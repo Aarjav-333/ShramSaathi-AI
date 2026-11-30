@@ -1,6 +1,8 @@
 # Actual test report
 
 ## Voice reliability follow-up — 2026-11-30
+- English-model checks: frontend build PASS and 21 unit tests PASS. Starting an additional Vite preview failed because port 4173 already served the current build; reused existing preview. Actual Base English inference returned "I worked 8 hours today." from synthetic spoken "I worked eight hours today." Initial exact-word assertion FAIL because it expected "eight"; rerun uses semantically equivalent digit output. This does not establish human accent accuracy.
+- Latest user clarification: captured audio clear, transcription wrong. Previous capture-failure hypothesis is not established. English model upgrade implemented, verification pending. Synthetic spoken fixture "I worked eight hours today" created for actual inference testing, explicitly not human microphone evidence.
 - Playback diagnostic: frontend build and **20 unit tests PASS**; actual public mobile controls/unchecked consent/language visibility/no overflow PASS. Vercel deploy READY. Unit tests verify URL retention consent and revocation, not microphone accuracy.
 - Human captured-audio playback: user selected quiet/cut-off/distorted/other speech. Capture quality remains FAIL, exact cause unknown. Built-in mic versus Bluetooth comparison is the next manual diagnostic. Avoid attributing all errors to Whisper without clear audio.
 - User identifies on-device Whisper mismatch: "I worked eight hours today" -> "I am Raju contractor". Recognition accuracy FAIL. Added opt-in tab-memory playback and language visibility to diagnose; no model accuracy improvement claimed.

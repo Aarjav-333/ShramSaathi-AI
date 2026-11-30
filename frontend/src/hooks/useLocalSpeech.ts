@@ -10,26 +10,26 @@ export function useLocalSpeech(language:Language,onText:(text:string,stamp:strin
  const [error,setError]=useState('');const [listening,setListening]=useState(false);const [busy,setBusy]=useState(false);
  const worker=useRef<Worker|null>(null);const rec=useRef<MediaRecorder|null>(null);const stream=useRef<MediaStream|null>(null);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null);const stamp=useRef('');const callback=useRef(onText);callback.current=onText;
- const ready=useRef(false);const pending=useRef<{resolve:()=>void;reject:(e:Error)=>void}|null>(null);
+ const ready=useRef<string|false>(false);const pending=useRef<{resolve:()=>void;reject:(e:Error)=>void}|null>(null);
  const alive=useRef(true);
  const release=()=>{stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;if(timer.current)clearTimeout(timer.current);};
  function cancel(){worker.current?.terminate();worker.current=null;ready.current=false;pending.current?.reject(new Error('Cancelled'));pending.current=null;if(rec.current){rec.current.onstop=null;if(rec.current.state==='recording')rec.current.stop();}rec.current=null;release();setBusy(false);setListening(false);setStatus('Stopped. No recording retained.');}
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;worker.current?.terminate();pending.current?.reject(new Error('Cancelled'));if(rec.current){rec.current.onstop=null;if(rec.current.state==='recording')rec.current.stop();}release();};},[]);
  async function prepare(){
-  if(ready.current)return;
-  if(!window.confirm('Download the free Whisper speech model and runtime (tens of MB) to this device? No API key or paid service is used. Audio is processed on this device and is never uploaded. Accuracy varies; review every transcript.'))throw new Error('Model download cancelled.');
+  if(ready.current===language)return;
+  if(!window.confirm('Download the free Whisper speech model and runtime (roughly 120 MB for English; smaller for other languages) to this device? No API key or paid service is used. Audio is processed on this device and is never uploaded. Accuracy varies; review every transcript.'))throw new Error('Model download cancelled.');
   setBusy(true);
   worker.current?.terminate();
   worker.current=new Worker(new URL('../services/localSpeech.worker.ts',import.meta.url),{type:'module'});
   worker.current.onerror=()=>{pending.current?.reject(new Error('Speech runtime failed to load. Try browser speech.'));pending.current=null;setError('Speech runtime failed to load. Try browser speech.');setBusy(false);};
   worker.current.onmessage=({data})=>{
    if(!alive.current)return;
-   if(data.status==='ready'){ready.current=true;pending.current?.resolve();pending.current=null;setStatus('On-device model ready');}
+   if(data.status==='ready'){ready.current=language;pending.current?.resolve();pending.current=null;setStatus('On-device model ready');}
    else if(data.status==='complete'){setBusy(false);if(data.text){callback.current(data.text,stamp.current);setStatus('On-device Whisper transcript · review carefully');}else setError('No words recognised. Try a shorter, clear recording.');}
    else if(data.status==='error'){ready.current=false;pending.current?.reject(new Error(data.message));pending.current=null;setBusy(false);setError(data.message);}
    else setStatus(data.message);
   };
-  await new Promise<void>((resolve,reject)=>{pending.current={resolve,reject};worker.current!.postMessage({action:'load'});});
+  await new Promise<void>((resolve,reject)=>{pending.current={resolve,reject};worker.current!.postMessage({action:'load',language});});
  }
  async function transcribe(blob:Blob){
   const target=worker.current;
