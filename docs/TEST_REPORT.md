@@ -1,6 +1,9 @@
 # Actual test report
 
 ## Voice reliability follow-up — 2026-11-30
+- Playback diagnostic: frontend build and **20 unit tests PASS**; actual public mobile controls/unchecked consent/language visibility/no overflow PASS. Vercel deploy READY. Unit tests verify URL retention consent and revocation, not microphone accuracy.
+- Human captured-audio playback: user selected quiet/cut-off/distorted/other speech. Capture quality remains FAIL, exact cause unknown. Built-in mic versus Bluetooth comparison is the next manual diagnostic. Avoid attributing all errors to Whisper without clear audio.
+- User identifies on-device Whisper mismatch: "I worked eight hours today" -> "I am Raju contractor". Recognition accuracy FAIL. Added opt-in tab-memory playback and language visibility to diagnose; no model accuracy improvement claimed.
 - Source/history scan before publication: **98 tracked files, 135 historical blobs, zero findings**. Two meaningful implementation commits pushed successfully. Speech quality remains unresolved despite successful infrastructure/regression tests.
 - Subsequent human test of newly offered on-device option: **FAIL — user reports still inaccurate**. Real model execution passes do not establish recognition accuracy. Exact input/output example requested for diagnosis; unresolved.
 - User Chrome microphone test: recognition quality still poor. No human accuracy pass claimed.

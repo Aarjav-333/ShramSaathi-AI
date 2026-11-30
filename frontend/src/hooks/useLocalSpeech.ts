@@ -1,6 +1,11 @@
 import {useEffect,useRef,useState} from 'react';
 import type {Language} from '../types';
-export function useLocalSpeech(language:Language,onText:(text:string,stamp:string)=>void){
+import {recordingPreview} from '../services/recordingPreview';
+export function useLocalSpeech(language:Language,onText:(text:string,stamp:string)=>void,keepPreview=false){
+ const preview=useRef(recordingPreview());const [previewUrl,setPreviewUrl]=useState('');
+ const clearPreview=()=>{preview.current.clear();setPreviewUrl('');};
+ useEffect(()=>{if(!keepPreview)clearPreview();},[keepPreview]);
+ useEffect(()=>()=>preview.current.clear(),[]);
  const [status,setStatus]=useState('Free on-device model · first download required');
  const [error,setError]=useState('');const [listening,setListening]=useState(false);const [busy,setBusy]=useState(false);
  const worker=useRef<Worker|null>(null);const rec=useRef<MediaRecorder|null>(null);const stream=useRef<MediaStream|null>(null);
@@ -12,7 +17,7 @@ export function useLocalSpeech(language:Language,onText:(text:string,stamp:strin
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;worker.current?.terminate();pending.current?.reject(new Error('Cancelled'));if(rec.current){rec.current.onstop=null;if(rec.current.state==='recording')rec.current.stop();}release();};},[]);
  async function prepare(){
   if(ready.current)return;
-  if(!window.confirm('Download the free Whisper speech model and runtime (tens of MB) to this device? No API key or paid service is used. Audio is processed on this device and is not uploaded or saved. Accuracy varies; review every transcript.'))throw new Error('Model download cancelled.');
+  if(!window.confirm('Download the free Whisper speech model and runtime (tens of MB) to this device? No API key or paid service is used. Audio is processed on this device and is never uploaded. Accuracy varies; review every transcript.'))throw new Error('Model download cancelled.');
   setBusy(true);
   worker.current?.terminate();
   worker.current=new Worker(new URL('../services/localSpeech.worker.ts',import.meta.url),{type:'module'});
@@ -46,15 +51,16 @@ export function useLocalSpeech(language:Language,onText:(text:string,stamp:strin
   setError('');
   try{
    await prepare();if(!alive.current)return;setBusy(false);
-   if(!window.confirm('Allow microphone recording for on-device transcription? Audio stays in memory and is deleted after processing. Use fictional information.'))return;
+   if(!window.confirm('Allow microphone recording for on-device transcription? '+(keepPreview?'You opted to keep audio in this tab for playback until cleared, replaced or you leave this screen.':'Audio stays in memory and is deleted after processing.')+' Use fictional information.'))return;
+   clearPreview();window.speechSynthesis?.cancel();
    stream.current=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
    stamp.current=new Date().toISOString();const chunks:BlobPart[]=[];
    const recorder=new MediaRecorder(stream.current);rec.current=recorder;
    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-   recorder.onstop=async()=>{release();setListening(false);try{await transcribe(new Blob(chunks,{type:recorder.mimeType}));}catch(e){setError((e as Error).message);setBusy(false);}finally{chunks.length=0;rec.current=null;}};
+   recorder.onstop=async()=>{release();setListening(false);const blob=new Blob(chunks,{type:recorder.mimeType});setPreviewUrl(preview.current.replace(blob,keepPreview));try{await transcribe(blob);}catch(e){setError((e as Error).message);setBusy(false);}finally{chunks.length=0;rec.current=null;}};
    recorder.start();setListening(true);setStatus('Recording locally · tap Stop when finished (60 seconds maximum)');
    timer.current=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},60000);
   }catch(e){release();if(alive.current){setError((e as Error).message);setBusy(false);setListening(false);}}
  }
- return{start,stop:()=>{if(rec.current?.state==='recording')rec.current.stop();},cancel,status,error,listening,busy};
+ return{start,stop:()=>{if(rec.current?.state==='recording')rec.current.stop();},cancel:()=>{clearPreview();cancel();},status,error,listening,busy,previewUrl,clearPreview};
 }
