@@ -1,5 +1,15 @@
 # ShramSaathi AI requirement tracker
 
+## Active voice reliability follow-up (2026-11-30)
+- Latest human test: user reports on-device alternative is **still inaccurate**. R06 accuracy is not resolved. Requested exact spoken sentence, resulting transcript, selected language and engine to diagnose recognition versus UI corruption. Do not increase model size or claim a fix without evidence. Next action depends on this concrete example; existing manual confirmation fallback remains functional.
+- R06/R08: user reports Chrome transcription accuracy remains poor after continuous recognition changes. Human microphone accuracy remains pending successful retest.
+- Implemented continuous browser sessions, transcript retention across restarts, final-only spoken confirmation, honest synthesis completion/error feedback, and malformed Gemini response fallback. Files: browserRecognition.ts, useVoice.ts, Confirmation.tsx, integrations.py and associated tests.
+- R06: added opt-in free on-device Whisper beta (Transformers.js 4.3.2, pinned whisper-tiny model), local worker, memory-only audio, explicit download/recording consent, 60-second recording limit, cancellation, and engine selector. No paid API or billing activated.
+- Executed: frontend build PASS; 18 unit tests PASS; npm production audit 0 vulnerabilities. Initial Transformers.js 3.8.1 dependency audit found two high advisories; upgraded to 4.3.2 before release.
+- Actual Edge browser inference on a 12.71-second synthetic prerecorded narration PASS with meaningful matching transcript. scripts/local_speech_qa.cjs runs the real downloaded model; this is explicitly NOT a microphone/accent or multilingual accuracy test.
+- Docker rebuild and deployed CSP/model-loading verification pending. Next: container tests, actual inference under deployment CSP, free Vercel release, human microphone retest. Existing submission artifacts remain unchanged.
+- Follow-up execution: Docker Compose build/start PASS, container healthy; Linux backend **36 passed**, local Windows **35 passed / 1 PDF skip**; actual local UI/mobile/offline browser regression **14 checks passed**. Vercel production deployment dpl_6CT4nCqh8TqCcCm6gQ3Ednv3whqb succeeded. Actual public-origin Whisper inference under deployed CSP **PASS**, same real synthetic-audio transcript; no public financial data modified by this inference check. User invited to test English on-device mode. Human microphone accuracy remains pending; no paid services used. Next: preserve/push changes and collect user accuracy feedback.
+
 Updated: 2026-11-30 (Asia/Kolkata). Repository initially empty except .git; no existing instructions to preserve.
 
 Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. Verification requires execution. Each row includes acceptance criteria, files/evidence and blockers.
@@ -34,6 +44,24 @@ Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. 
 | R26 | P0 | Persistent instructions/traceability/milestone/test/failure log, final engineering report and next steps | verified, ongoing | AGENTS/tracker/test report updated per milestone; failures retained; final audit below; manual voice/YouTube gaps preserved |
 
 ## Execution log
+
+### M18 Human retest and free speech alternative
+- User retest initially reported continued stop/lost words, then clarified Chrome transcription accuracy is the remaining issue. Continuous capture fix is deployed, but human voice acceptance remains incomplete; do not mark recognition verified.
+- Local browser regression after microphone fix: **14 checks PASS**. Provider-response contract tests added without network calls: malformed/null/error Gemini responses fall back safely; unknown generated employer and dates require deterministic validation. Fixed uncaught TypeError on null provider JSON. Local backend **35 passed, 1 skipped** (native Windows PDF dependency), frontend **18 passed**, build PASS.
+- Browser inspection tool failed to initialize; no actual browser state was inspected through that tool. Public automated QA deliberately avoided resetting shared records while user tests.
+- Investigating free on-device Whisper through documented Transformers.js 3.8.1, with explicit model-download consent and memory-only audio. No promise of improved accuracy; real inference and user validation required. Official model/docs checked; no paid service or key enabled.
+
+### M17 Human-reported early microphone stop
+- R06: user tested real speech and reported recognition ending after roughly four words. Inspected implementation: browser recognition used continuous=false. This is a confirmed user-visible failure, not a successful voice acceptance test.
+- Changed browser recording to continuous mode with a 90-second consented session, bounded restart after browser silence/disconnect, finalized phrase accumulation, explicit Stop and cleanup. Permission/network failures end safely; no offline speech or simulated success claimed. Original recording timestamp is retained across restarts.
+- Added seven engine-control unit tests; together with playback/confirmation tests, **18 frontend tests PASS**. TypeScript/Vite production build **PASS**. These doubles test application logic, not human speech accuracy. Current MDN continuous/end documentation checked.
+- Next: deploy free Vercel update, real browser regression, ask user to retry microphone; continue outstanding requirements after core voice behavior is confirmed.
+
+### M16 Continued voice hardening
+- R06/R09/R16: found premature synthesis-success feedback and interim speech authorizing confirmation. Browser synthesis now reports completion only after onend, handles errors/stalls, and transcript read-aloud feedback is visible. Financial spoken confirmation now requires a final, exact supported command; negated/longer phrases are rejected.
+- Files: frontend/src/hooks/useVoice.ts, components/VoiceBox.tsx, components/Confirmation.tsx, utils/confirmationCommand.ts and related tests.
+- Tests: initial 8 frontend tests passed. A Windows default-encoding edit failed with UnicodeDecodeError, leaving one missing callback argument and causing TypeScript failure. Explicit UTF-8 edit fixed it; build and 8 tests passed. Expanded final-command tests: **11 passed**; latest build in progress.
+- Asked user for a real microphone test asynchronously. No response yet; synthetic unit events are explicitly not speech-recognition evidence. Next: finish remaining multilingual/fallback coverage, build/deploy and browser regression; retain free-only constraint.
 
 ### M13 Public HTTP workflow and final local persistence verified
 - R15/R24: final public HTTP smoke **PASS** after service-level routing fix and Singapore region colocation: homepage, /ledger refresh, health, no-key mode, 2700/1500/1200 totals, duplicate retry, audit, Malayalam request and actual PDF matching ledger.

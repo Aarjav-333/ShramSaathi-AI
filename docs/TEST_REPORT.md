@@ -1,5 +1,16 @@
 # Actual test report
 
+## Voice reliability follow-up — 2026-11-30
+- Subsequent human test of newly offered on-device option: **FAIL — user reports still inaccurate**. Real model execution passes do not establish recognition accuracy. Exact input/output example requested for diagnosis; unresolved.
+- User Chrome microphone test: recognition quality still poor. No human accuracy pass claimed.
+- Frontend build PASS; 18 unit tests PASS (continuous recognition lifecycle, final-only confirmation, synthesis error/completion, previous offline/currency tests). Browser-engine event tests use doubles and are not speech accuracy tests.
+- Transformers.js 3.8.1 dependency audit failed with two high advisories; upgraded to 4.3.2. Production npm audit now reports zero vulnerabilities.
+- Actual local Edge worker/model inference PASS using a 12.71-second synthetic prerecorded narration. Output correctly describes informal workers, spoken agreements and fictional demonstration records. This test uses real Whisper inference, not mocked recognition, and is not a live microphone test.
+- Docker rebuild/deployed inference and human microphone retest pending at this checkpoint.
+- Retest: `docker compose up --build -d` PASS and healthy port 3000. Linux container pytest **36 passed**, with non-failing httpx deprecation/cache-permission warnings. Local Windows pytest **35 passed, 1 skipped** (native PDF rendering limitation).
+- Actual local browser regression **14 passed**, including 390px mobile screens, confirmation/ledger/PDF/offline queue; no microphone simulation.
+- Production Vercel deployment **PASS**, alias https://shramsaathi-ai.vercel.app. Actual public worker inference **PASS** using the real downloaded model and synthetic audio under production CSP. No live financial records changed by this test. Human speech accuracy remains pending.
+
 ## 2026-11-30 environment inspection
 - Default process sandbox: FAIL, CreateProcessSecurityEnvironment HRESULT 0x8007000F.
 - Approved fallback process execution: PASS, workspace read.
@@ -60,6 +71,13 @@
 - Git secret scan before backend commit: 19 tracked files, no findings. Before frontend commit: 63 tracked files and 18 historical blobs, no findings. Pattern scans are not a guarantee of absence of every possible secret.
 - Vercel access check: **FAIL**, invalid token. Device authorization initiated. Persistent SQLite is incompatible with Functions' nonpersistent filesystem; architecture/access decision pending. No Vercel deployment claimed.
 # Free Vercel adaptation — 30 November 2026
+
+## Continued voice work
+- Human microphone test **FAIL (user report)**: recognition stops after about four words. Code used single-result mode. Implemented bounded continuous capture/restart retaining final phrases and timestamp.
+- After correction, **18 frontend tests PASS** (5 files, 2.61s); production build **PASS** (6.15s). Includes seven restart/stop/error/finality/time-limit control tests with explicitly synthetic engine events. Human retest is pending deployment.
+- Playback event tests: 8 frontend tests passed, including new actual-completion/error/missing-voice/stall logic (browser doubles, not live speech).
+- First UTF-8-sensitive confirmation edit failed under Windows default encoding; TypeScript then failed on a missing final-transcript argument. Fixed with explicit UTF-8; build and 8 tests passed.
+- Final/exact financial confirmation tests added: **11 frontend tests passed**, including interim rejection, negated phrases and supported-language commands. Human speech testing remains pending.
 
 - GitHub publication verified PUBLIC with three commits through f0c905f.
 - MP4 ffprobe: 170.000 seconds, 7,112,361 bytes. Actual browser recording, visibly labelled manual transcript fallback and synthetic narration. Genuine microphone recognition remains unverified.

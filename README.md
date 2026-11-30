@@ -1,5 +1,8 @@
 # ShramSaathi AI
 
+### Free on-device speech beta
+If browser recognition is inaccurate, choose **Free on-device Whisper (beta)** in the speech engine selector. First use asks permission to download model/runtime files (tens of MB). Record, tap Stop, then wait for local transcription. Audio stays in memory on your device; no paid API is used. Downloaded model assets may be browser-cached. Processing can be slow and accuracy varies, especially across languages and accents; always review and correct the transcript. This does not replace confirmation before saving. Real prerecorded English inference has been tested; human microphone and multilingual accuracy remain unverified. Browser speech and manual input remain available.
+
 **Your Voice. Your Work. Your Rights.**
 
 A working voice-first wage documentation prototype for the **Wispr Flow × Scaler Build for Bharat Hackathon**, theme **Livelihoods and Small Business**.

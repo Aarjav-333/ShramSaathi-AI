@@ -4,6 +4,8 @@ Authoritative requirements: [PROJECT_TRACKER.md](PROJECT_TRACKER.md). Actual fai
 
 ## Completed and executed
 
+- Voice follow-up: continuous browser recognition, final-only spoken confirmation, synthesis error feedback, and opt-in free local Whisper beta. Actual local/public prerecorded-audio inference passed; human microphone accuracy still needs retesting. Current regression: 36 Linux backend tests, 18 frontend tests, 14 local browser checks; Docker rebuild healthy and Vercel update deployed.
+
 - Five-screen React application, validated wage ledger, confirmation, daily/hourly/piece rates, payment allocation, corrections, idempotency and audit.
 - Fourteen multilingual extraction fixtures, grounded enquiries, five payment templates, actual PDF generation.
 - Offline confirmed manual queue, cached interface, reconnection/retry and PWA files.

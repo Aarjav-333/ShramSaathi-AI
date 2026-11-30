@@ -23,7 +23,8 @@ def main():
         oid=obj.split()[0]
         if git('cat-file','-t',oid).strip()!=b'blob':continue
         historical+=1
-        if any(re.search(pattern,git('cat-file','-p',oid)) for pattern in PATTERNS):findings.append('history blob '+oid)
+        content=git('cat-file','-p',oid)
+        if any(re.search(pattern,content) for pattern in PATTERNS):findings.append('history blob '+oid)
     print(f'Scanned {checked} tracked files and {historical} historical blobs. Findings: {len(findings)}')
     for item in findings:print(item)
     if findings:raise SystemExit(1)
