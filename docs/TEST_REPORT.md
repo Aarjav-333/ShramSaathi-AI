@@ -1,6 +1,7 @@
 # Actual test report
 
 ## Voice reliability follow-up — 2026-11-30
+- Source/history scan before publication: **98 tracked files, 135 historical blobs, zero findings**. Two meaningful implementation commits pushed successfully. Speech quality remains unresolved despite successful infrastructure/regression tests.
 - Subsequent human test of newly offered on-device option: **FAIL — user reports still inaccurate**. Real model execution passes do not establish recognition accuracy. Exact input/output example requested for diagnosis; unresolved.
 - User Chrome microphone test: recognition quality still poor. No human accuracy pass claimed.
 - Frontend build PASS; 18 unit tests PASS (continuous recognition lifecycle, final-only confirmation, synthesis error/completion, previous offline/currency tests). Browser-engine event tests use doubles and are not speech accuracy tests.

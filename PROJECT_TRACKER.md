@@ -1,6 +1,7 @@
 # ShramSaathi AI requirement tracker
 
 ## Active voice reliability follow-up (2026-11-30)
+- Publication checkpoint: commits d07795b (speech lifecycle/confirmation) and 061c7da (free on-device beta) pushed successfully to public GitHub branch codex/shramsaathi-ai. Pre-publication source/history scan: **98 tracked files, 135 historical blobs, zero findings**. Public deployment remains the verified Vercel alias. User supplied a garbled phrase but intended words/selected language remain unclear; clarification pending. No claim that speech accuracy is fixed.
 - Latest human test: user reports on-device alternative is **still inaccurate**. R06 accuracy is not resolved. Requested exact spoken sentence, resulting transcript, selected language and engine to diagnose recognition versus UI corruption. Do not increase model size or claim a fix without evidence. Next action depends on this concrete example; existing manual confirmation fallback remains functional.
 - R06/R08: user reports Chrome transcription accuracy remains poor after continuous recognition changes. Human microphone accuracy remains pending successful retest.
 - Implemented continuous browser sessions, transcript retention across restarts, final-only spoken confirmation, honest synthesis completion/error feedback, and malformed Gemini response fallback. Files: browserRecognition.ts, useVoice.ts, Confirmation.tsx, integrations.py and associated tests.
