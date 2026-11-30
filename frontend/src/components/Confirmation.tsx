@@ -3,6 +3,7 @@ import {Check,Mic,Volume2,X} from 'lucide-react';
 import type {Employer,Extraction,Language,Work} from '../types';
 import {toPaise,money} from '../utils/money';
 import {speak,useVoice} from '../hooks/useVoice';
+import {confirmationCommand} from '../utils/confirmationCommand';
 export function Confirmation({x,employers,works,stamp,language,sarvam,onSave,onCancel,onEmployer}:{x:Extraction;employers:Employer[];works:Work[];stamp:string;language:Language;sarvam:boolean;onSave:(kind:'work'|'payment',payload:Record<string,unknown>)=>Promise<void>;onCancel:()=>void;onEmployer:(name:string)=>Promise<Employer>}){
  const payment=x.intent==='record_payment';
  const [eid,setEid]=useState(x.employer_id?.toString()||'');const [date,setDate]=useState(x.date||'');
@@ -21,7 +22,7 @@ export function Confirmation({x,employers,works,stamp,language,sarvam,onSave,onC
   return{...common,work_date:date,hours:hours?Number(hours):null,wage_type:wage,rate_paise:toPaise(rate),quantity:wage==='piece_rate'?quantity:'1',payment_received_paise:toPaise(received),device_recorded_at:stamp,notes,location:''};
  }
  async function save(){setError('');try{const p=payload();setBusy(true);await onSave(payment?'payment':'work',p);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
- const voice=useVoice(language,false,(text)=>{const cmd=text.toLowerCase().replace(/[.!।]/g,'').trim();if(['confirm','save','yes','हाँ','हां','हाँ सेव करें','হ্যাঁ','সেভ করুন','അതെ','സേവ്','ஆம்','சேமி'].includes(cmd))void save();else if(['cancel','रद्द','বাতিল','റദ്ദാക്കുക','ரத்து'].includes(cmd))onCancel();else setFeedback('Say only Confirm or Cancel, or use the buttons.');});
+ const voice=useVoice(language,false,(text,_stamp,final)=>{if(!final||busy)return;const command=confirmationCommand(text,final);if(command==='confirm')void save();else if(command==='cancel')onCancel();else setFeedback('Say only Confirm or Cancel, or use the buttons.');});
  let expected:number|null=null;try{expected=payment?toPaise(received):Math.round(toPaise(rate)*(wage==='hourly'?Number(hours):wage==='piece_rate'?Number(quantity):1));}catch{}
  return <section className="confirmation" aria-labelledby="confirm-heading"><div className="section-head"><span className="eyebrow">AWAITING YOUR CONFIRMATION</span><button className="icon-button" aria-label="Cancel confirmation" onClick={onCancel}><X size={20}/></button></div><h2 id="confirm-heading">{payment?'Check your payment':'Does this look right?'}</h2><p className="small">{x.source}. Nothing is saved until you confirm.</p>{x.warning&&<p className="notice">{x.warning}</p>}{x.clarification.length>0&&<div className="notice"><strong>A few details need your help</strong><ul>{x.clarification.map(c=><li key={c}>{c}</li>)}</ul></div>}
  <form onSubmit={e=>{e.preventDefault();void save();}}><div className="form-grid"><label>Employer<select required value={eid} onChange={e=>setEid(e.target.value)}><option value="">Choose employer</option>{employers.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>{payment?'Payment date':'Work date'}<input required type="date" value={date} onChange={e=>setDate(e.target.value)}/></label></div>

@@ -43,6 +43,6 @@ async def enhanced_extract(transcript, fallback, employers):
             x.date, x.relative_date = fallback.date, fallback.relative_date
         x.clarification = []
         return complete(x)
-    except (httpx.HTTPError, ValueError, KeyError, IndexError):
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         fallback.warning = 'Gemini unavailable or invalid output. Deterministic extraction used; check every field.'
         return fallback
