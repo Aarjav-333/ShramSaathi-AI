@@ -52,3 +52,10 @@
 - `pip-audit -r backend/requirements.txt`: **No known vulnerabilities found** after patching.
 - Patched Docker rebuild: **PASS**. Final Linux/PDF/browser regression pending.
 - Pitch PPTX: Artifact Tool export and finalizer integrity/layout/reimport **PASS**, ten slides generated. Direct Artifact Tool PDF export **FAILED** due to unregistered embeddable Arial font; Chromium HTML-to-PDF fallback is underway.
+
+## Final patched workflow and deck
+- Patched Linux suite: **29 passed**, 2.62s. Real HTTP smoke, PDF content and restart persistence **PASS**. Browser regression **14 checks passed**, no page errors, desktop and mobile.
+- Chromium pitch PDF export: **PASS**, exactly 10 pages at 960×540 pt, 4081 extracted characters. All ten actual PDF pages visually inspected with no observed overflow or overlap.
+- PDF QA renderer: bundled Python import failed (no fitz). Project-local PyMuPDF installed; actual deck and two-page grievance rendered successfully. Grievance first page visually matches INR 2700/1500/1200 demo data.
+- Git secret scan before backend commit: 19 tracked files, no findings. Before frontend commit: 63 tracked files and 18 historical blobs, no findings. Pattern scans are not a guarantee of absence of every possible secret.
+- Vercel access check: **FAIL**, invalid token. Device authorization initiated. Persistent SQLite is incompatible with Functions' nonpersistent filesystem; architecture/access decision pending. No Vercel deployment claimed.

@@ -1,0 +1,26 @@
+const path=require('node:path'),fs=require('node:fs'),{spawnSync}=require('node:child_process'),{pathToFileURL}=require('node:url');
+const {chromium}=require(process.env.RUNTIME_NODE_MODULES?path.join(process.env.RUNTIME_NODE_MODULES,'playwright'):'playwright');
+(async()=>{
+ fs.mkdirSync('tmp/video',{recursive:true});
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
+ const context=await browser.newContext({viewport:{width:1600,height:900},recordVideo:{dir:'tmp/video',size:{width:1600,height:900}},acceptDownloads:true});
+ const page=await context.newPage(),base=process.env.APP_URL||'http://localhost:3000';
+ await context.request.post(base+'/api/demo/reset',{data:{confirmed:true}});await page.goto(base);await page.getByTestId('outstanding').waitFor();
+ const start=Date.now();const at=async s=>{const delay=start+s*1000-Date.now();if(delay>0)await new Promise(r=>setTimeout(r,delay));console.log(`Scene at ${s}s`);};
+ await at(15);await page.locator('.voice-box').scrollIntoViewIfNeeded();
+ await at(30);await page.getByLabel('Preferred language').selectOption('hi-IN');
+ await page.getByLabel('Your words').fill('आज मैंने राजू के लिए आठ घंटे काम किया, नौ सौ रुपये मजदूरी थी, पाँच सौ मिले।');
+ await at(50);await page.getByRole('button',{name:'Review my words',exact:true}).click();await page.locator('.confirmation').waitFor();
+ await at(65);await page.locator('.confirmation').scrollIntoViewIfNeeded();
+ await at(78);await page.getByRole('button',{name:'Confirm & save',exact:true}).click();await page.getByTestId('outstanding').waitFor();
+ await at(85);await page.evaluate(()=>scrollTo(0,0));
+ await at(105);await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Voice assistant',exact:true}).click();
+ await page.getByLabel('Preferred language').selectOption('en-IN');await page.getByLabel('Your words').fill('How much money does Raju owe me?');await page.getByRole('button',{name:'Review my words',exact:true}).click();
+ await at(125);await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Grievance centre',exact:true}).click();await page.getByRole('button',{name:'Generate payment request',exact:true}).click();await page.locator('.request-copy').waitFor();await page.locator('.request-copy').scrollIntoViewIfNeeded();
+ await at(140);const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Download grievance PDF',exact:true}).click();const pdf=path.resolve('tmp/video/grievance.pdf');await(await pending).saveAs(pdf);
+ const python=process.env.QA_PYTHON||path.resolve('.venv/Scripts/python.exe');const result=spawnSync(python,['scripts/render_video_pdf.py'],{encoding:'utf8'});if(result.status!==0)throw new Error(result.stderr);
+ await page.goto(pathToFileURL(path.resolve('tmp/video/pdf-preview.html')).href);
+ await at(153);await page.evaluate(()=>scrollTo({top:800,behavior:'smooth'}));
+ await at(160);await page.goto(base);await page.getByTestId('outstanding').waitFor();
+ await at(170);const video=page.video();await context.close();const source=await video.path();fs.writeFileSync('tmp/video/source.json',JSON.stringify({path:path.resolve(source),duration_target:170,mode:'manual transcript fallback; no microphone recognition simulated'}));await browser.close();console.log('Actual browser recording complete.');
+})().catch(e=>{console.error(e);process.exit(1);});

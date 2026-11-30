@@ -1,0 +1,12 @@
+[
+ {"start":0,"end":15,"text":"Many informal workers rely on spoken agreements. Partial payments and language barriers make wages hard to track. This is a real application walkthrough using fictional records, with computer generated narration."},
+ {"start":15,"end":30,"text":"Shram Saathi A I helps a worker describe work, confirm the details and understand unpaid wages. This recording uses the manual transcript fallback. It does not demonstrate live microphone recognition."},
+ {"start":30,"end":50,"text":"Here we enter a Hindi transcript in the actual application. It says: today I worked eight hours for Raju. The agreed wage was nine hundred rupees, and I received five hundred. Speech input is available separately in supporting browsers."},
+ {"start":50,"end":65,"text":"The deterministic parser creates an editable draft. The employer, original recording date, hours, agreed wage and received amount are shown. This is extraction from text, not a claimed speech recognition result."},
+ {"start":65,"end":85,"text":"Nothing is saved before the worker confirms. Every field can be checked. We now confirm the third workday. The backend creates the work and payment atomically, using integer paise for accurate calculations."},
+ {"start":85,"end":105,"text":"The dashboard now shows two thousand seven hundred rupees earned, one thousand five hundred received, and one thousand two hundred outstanding. The new workday appears in the persistent ledger. Duplicate retries do not create another payment."},
+ {"start":105,"end":125,"text":"We enter a wage enquiry using the same transparent manual fallback. How much money does Raju owe me? The assistant reads the database and returns one thousand two hundred rupees. The model never invents a balance."},
+ {"start":125,"end":140,"text":"Next, we generate a Malayalam payment request. It preserves the actual amount and work dates. The source is clearly identified as a predefined template. Nothing is sent automatically, and copying or sharing requires review."},
+ {"start":140,"end":160,"text":"The application generates a real downloadable grievance P D F. Here is a preview rendered from that file. It includes the work history, payments and outstanding amount. The document is self reported, and no legal outcome is guaranteed."},
+ {"start":160,"end":170,"text":"Shram Saathi makes work easier to document. Next come human speech trials and secure profiles. Your voice. Your work. Your rights."}
+]
