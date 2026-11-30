@@ -1,6 +1,7 @@
 # Actual test report
 
 ## Voice reliability follow-up — 2026-11-30
+- Retest PASS locally and at https://shramsaathi-ai.vercel.app: Base English returned "I worked 8 hours today." with corrected digit expectation. Public mobile UI checks PASS. Docker Compose rebuild/start PASS and healthy; Vercel production deployment READY. 103 tracked files/159 history blobs scanned with zero findings. Commit 16833e2 pushed. These are synthetic-audio inference checks, not a claim of improved human accent accuracy; user retest pending.
 - English-model checks: frontend build PASS and 21 unit tests PASS. Starting an additional Vite preview failed because port 4173 already served the current build; reused existing preview. Actual Base English inference returned "I worked 8 hours today." from synthetic spoken "I worked eight hours today." Initial exact-word assertion FAIL because it expected "eight"; rerun uses semantically equivalent digit output. This does not establish human accent accuracy.
 - Latest user clarification: captured audio clear, transcription wrong. Previous capture-failure hypothesis is not established. English model upgrade implemented, verification pending. Synthetic spoken fixture "I worked eight hours today" created for actual inference testing, explicitly not human microphone evidence.
 - Playback diagnostic: frontend build and **20 unit tests PASS**; actual public mobile controls/unchecked consent/language visibility/no overflow PASS. Vercel deploy READY. Unit tests verify URL retention consent and revocation, not microphone accuracy.
