@@ -6,34 +6,60 @@ Statuses: pending, implemented/unverified, verified, failed, blocked, deferred. 
 
 | ID | Priority | Requirement and acceptance | Status | Files / evidence / blockers |
 |---|---|---|---|---|
-| R01 | P0 | Original substantive source >=300 lines; specified stack; maintainable modules | pending | Empty repo |
-| R02 | P0 | Relational users/employers/work/payments/allocations/audit, constraints, paise | pending | |
-| R03 | P0 | Daily/hourly/piece calculations, partial/advance/lump payments, FIFO and scoped allocation, excess credit, corrections, idempotency | pending | |
-| R04 | P0 | REST health/capabilities/dashboard/employers/work/payments/extract/assistant/voice/requests/grievance/sync/audit; consistent errors | pending | |
-| R05 | P0 | Five responsive accessible screens, profile/language/status, large mic, feedback, loading/empty/error and manual fallback | pending | |
-| R06 | P0 | Consent-based browser voice recognition/synthesis, actual capabilities, supported languages, spoken confirmation | pending | Actual microphone needs manual verification |
-| R07 | P0 | Deterministic multilingual extraction with all 14 supplied fixtures; missing/ambiguous fields; mixed speech, dates, nicknames | pending | |
-| R08 | P0 | Optional Sarvam STT/TTS/translation and Gemini JSON extraction; verify current docs, truthful fallback | pending | No keys yet inspected |
-| R09 | P0 | Editable confirmation before financial writes, work + payment atomic | pending | |
-| R10 | P0 | Database-grounded nine intents, period/employer queries, spoken/visual responses | pending | |
-| R11 | P0 | Accurate multilingual requests, preserve names/dates/amount, consented copy/share, no auto-send | pending | |
-| R12 | P0 | WeasyPrint grievance, Indian fonts, all ledger details/witness/timestamp/audit/disclaimer, official verified Kerala assistance | pending | |
-| R13 | P0 | Fictional Rahim Bengali Kochi, 1800/1000/800 seed, third day 2700/1500/1200, explicit reset | pending | |
-| R14 | P0 | Backend-only keys, validation, upload limits, no raw retention, consent, single-user warning, secret scans | pending | |
-| R15 | P0 | Multi-stage production Docker, root compose, persistent volume, port 3000, health, SPA, no env/keys, clean actual build/restart | pending | Docker installed, daemon unverified |
-| R16 | P0 | Pytest/frontend unit/integration/browser/mobile/API failure/PDF/content/persistence tests, actual evidence | pending | |
-| R17 | P1 | Append-only canonical SHA256 audit, verify endpoint, correction events, attacker caveat | pending | |
-| R18 | P1 | Manifest/service worker/cache/IndexedDB, confirmed manual offline queue, retry/idempotency/status, honest offline audio limitation | pending | |
+| R01 | P0 | Original substantive source >=300 lines; specified stack; maintainable modules | verified | backend/app, frontend/src; builds and 30 Linux tests; substantive original code |
+| R02 | P0 | Relational users/employers/work/payments/allocations/audit, constraints, paise | verified | models.py, database.py; SQLite suite + real Neon smoke |
+| R03 | P0 | Daily/hourly/piece calculations, partial/advance/lump payments, FIFO and scoped allocation, excess credit, corrections, idempotency | verified | services/ledger.py; arithmetic/allocation/idempotency/correction tests |
+| R04 | P0 | REST health/capabilities/dashboard/employers/work/payments/extract/assistant/voice/requests/grievance/sync/audit; consistent errors | verified | main.py; API suite and actual HTTP smoke; provider calls separately unverified |
+| R05 | P0 | Five responsive accessible screens, profile/language/status, large mic, feedback, loading/empty/error and manual fallback | verified | App.tsx/styles; local Edge workflow + five 390px screens; public regression pending |
+| R06 | P0 | Consent-based browser voice recognition/synthesis, actual capabilities, supported languages, spoken confirmation | implemented/unverified | useVoice.ts, VoiceBox; consent cancellation verified; real human recognition/synthesis/confirmation manual |
+| R07 | P0 | Deterministic multilingual extraction with all 14 supplied fixtures; missing/ambiguous fields; mixed speech, dates, nicknames | verified | extraction.py; 14 supplied fixtures + ambiguity/timezone/missing/alias tests; limited vocabulary |
+| R08 | P0 | Optional Sarvam STT/TTS/translation and Gemini JSON extraction; verify current docs, truthful fallback | implemented/unverified | integrations.py; current official contracts checked; no live keys configured; free fallback active |
+| R09 | P0 | Editable confirmation before financial writes, work + payment atomic | verified | Confirmation.tsx, schemas.py, ledger.py; API rejection and browser confirmation barrier |
+| R10 | P0 | Database-grounded nine intents, period/employer queries, spoken/visual responses | verified with limits | main.py assistant; grounded balance and period/unknown employer tests; broad phrasing and other spoken actions manual |
+| R11 | P0 | Accurate multilingual requests, preserve names/dates/amount, consented copy/share, no auto-send | verified | documents.py/templates; accurate Malayalam request + copy approval browser check; live Sarvam unverified |
+| R12 | P0 | WeasyPrint grievance, Indian fonts, all ledger details/witness/timestamp/audit/disclaimer, official verified Kerala assistance | verified | WeasyPrint Docker and FPDF2 Vercel adapter; real PDF text and rendered QA; official Kerala contact source |
+| R13 | P0 | Fictional Rahim Bengali Kochi, 1800/1000/800 seed, third day 2700/1500/1200, explicit reset | verified | ledger.seed/reset; actual 1800/1000/800 and 2700/1500/1200 checks |
+| R14 | P0 | Backend-only keys, validation, upload limits, no raw retention, consent, single-user warning, secret scans | verified within demo scope | upload/origin/input tests; no known dependency vulnerabilities; initial source/history scans; final scan pending; no auth |
+| R15 | P0 | Multi-stage production Docker, root compose, persistent volume, port 3000, health, SPA, no env/keys, clean actual build/restart | verified | Dockerfile/compose; clean no-cache build, no .env/no keys, port3000 health/SPA, restart persistence; latest image 30 tests |
+| R16 | P0 | Pytest/frontend unit/integration/browser/mobile/API failure/PDF/content/persistence tests, actual evidence | verified with manual gaps | 30 Linux backend tests, 4 frontend tests, 14 local browser checks; real microphone and devices pending |
+| R17 | P1 | Append-only canonical SHA256 audit, verify endpoint, correction events, attacker caveat | verified | ledger audit/verify; correction/hash/current-snapshot tampering tests; privileged rewrite caveat documented |
+| R18 | P1 | Manifest/service worker/cache/IndexedDB, confirmed manual offline queue, retry/idempotency/status, honest offline audio limitation | verified with manual gaps | service worker + IndexedDB; offline cached reload/queue/retry/reconnect passed; physical install unverified; audio deferred |
 | R19 | P2 | Multi-profile, PIN, analytics, comprehensive auth only after core stability | deferred | Single-user demo priority |
-| R20 | P0 | README architecture/setup/options/languages/demo/privacy/limitations/screenshots; IMPLEMENTATION_STATUS | pending | |
-| R21 | P0 | Git ignore, staged meaningful commits, history/source scan, public repo prep and authorized publication | pending | Unborn master; authorization conditional |
-| R22 | P0 | <=3 minute full narration/storyboard, repeatable data, optional actual recording MP4/subtitles and authorized YouTube upload | pending | Mic and upload access unverified |
-| R23 | P0 | Actual 10-slide 16:9 selectable-text PDF + editable PPTX/HTML, brand, cited market estimates, screenshots/architecture, visual QA | pending | |
-| R24 | P1 | Docker-compatible optional deployment config HTTPS/disk/env/health; actual public tests only if authorized/access | pending | |
-| R25 | P0 | submission files that actually exist, honest links and individual mandatory checklist, comprehensive final audit | pending | |
-| R26 | P0 | Persistent instructions/traceability/milestone/test/failure log, final engineering report and next steps | implemented/unverified | AGENTS.md, this file |
+| R20 | P0 | README architecture/setup/options/languages/demo/privacy/limitations/screenshots; IMPLEMENTATION_STATUS | verified | README/docs/screenshots present and current; deployment documentation now free Vercel/Neon |
+| R21 | P0 | Git ignore, staged meaningful commits, history/source scan, public repo prep and authorized publication | verified, final push pending | PUBLIC Aarjav-333/ShramSaathi-AI, three meaningful commits; final deployment/artifact commit and scan pending |
+| R22 | P0 | <=3 minute full narration/storyboard, repeatable data, optional actual recording MP4/subtitles and authorized YouTube upload | partially verified | 170-second actual UI MP4, narration/storyboard/scripts; disclosed manual fallback; genuine mic and YouTube pending |
+| R23 | P0 | Actual 10-slide 16:9 selectable-text PDF + editable PPTX/HTML, brand, cited market estimates, screenshots/architecture, visual QA | verified | submission PDF 10 pages 16:9, 4081 text characters, all pages visually inspected; finalized editable PPTX + HTML |
+| R24 | P1 | Docker-compatible optional deployment config HTTPS/disk/env/health; actual public tests only if authorized/access | deployed; verification ongoing | Vercel Hobby + Neon Free provisioned; actual HTTPS homepage/API and real hosted DB smoke pass; public SPA fix/retest pending |
+| R25 | P0 | submission files that actually exist, honest links and individual mandatory checklist, comprehensive final audit | partially verified | submission actual PDF/PPTX/HTML/MP4/checklist/links exist; no YouTube URL; final audit ongoing |
+| R26 | P0 | Persistent instructions/traceability/milestone/test/failure log, final engineering report and next steps | verified, ongoing | AGENTS/tracker/test report updated per milestone; failures retained; final state reconciliation ongoing |
 
 ## Execution log
+
+### M13 Public HTTP workflow and final local persistence verified
+- R15/R24: final public HTTP smoke **PASS** after service-level routing fix and Singapore region colocation: homepage, /ledger refresh, health, no-key mode, 2700/1500/1200 totals, duplicate retry, audit, Malayalam request and actual PDF matching ledger.
+- Local final startup smoke initially raced container startup (connection closed). Corrected test sequence to docker compose up -d --wait. Smoke **PASS**, healthy port 3000; restart plus --wait and persistence check **PASS**. No required .env file; generated Vercel .env.local remains ignored and unrelated to Compose.
+- R22: reassembled actual 170-second MP4 with smaller readable subtitles; final frame visually reviewed. Typed-transcript fallback and synthetic narration remain disclosed. Human microphone and YouTube are still pending.
+- Next: complete public browser run, verify hosted persistence across redeployment, final source/history scans, publish adapter and submission commits.
+
+### M12 Hosted application deployed and verification fixes
+- R24: second Vercel build **PASS**, https://shramsaathi-ai.vercel.app ready. Unauthenticated HTTP homepage, health and dashboard all 200. Neon smoke retest **PASS** after DNS propagation: seed, work/payment atomicity, idempotency, 2700/1500/1200 totals, audit, Malayalam, real PDF and application reopen persistence. Two-page serverless PDF visually inspected with Indic witness text and correct totals.
+- R16: final Docker image regression **30 passed**, 3.47s, including both PDF adapters; dependency audit no known vulnerabilities. Local Windows native WeasyPrint remains the only skipped local test.
+- Public browser attempt FAILED on transport ECONNRESET before UI assertions. Public HTTP smoke found /ledger returned 404; added frontend service SPA rewrite and static security headers. Aborted overlapping QA launch before continuing sequential verification. No false public workflow pass claimed.
+- Next: redeploy routing fix, public HTTP then browser tests, persistence after redeploy, final documentation and commits.
+- Follow-up: nested frontend/vercel.json was ignored in Services mode; /ledger still 404. Moved SPA rewrite into services.frontend and security headers to root vercel.json. A first service-level regions key failed schema validation; corrected to documented top-level regions=[sin1], colocating backend with Neon. Public reset also exceeded 30-second client timeout before colocation. All failures retained in test report.
+
+### M11 Free database provisioned and serverless adapters tested
+- R24: Vercel project shramsaathi-ai created on existing Hobby scope. Neon shramsaathi-ai-db provisioned with explicit free_v3; resource inspection confirms Plan Free and connection to production. No billing activation or paid AI keys. GitHub automatic connection failed; CLI deployment remains available.
+- R02/R03/R12/R16: added optional psycopg PostgreSQL connection, transaction advisory lock, serialized bootstrap, Vercel refusal of ephemeral SQLite, FPDF2/HarfBuzz renderer and licensed Noto fonts. Docker remains SQLite/WeasyPrint by default. Added a Unicode PDF regression test.
+- Tests: local Pytest **29 passed, 1 skipped** (Windows-native WeasyPrint only); new serverless Unicode PDF test passed. Hosted database smoke **FAILED** before connecting: local DNS could not resolve freshly provisioned Neon hostname. No hosted workflow success claimed; deployment and remote verification next.
+- Files: backend/app/database.py, main.py, services/documents.py, services/serverless_pdf.py, fonts/*, requirements.txt, backend/.python-version, vercel.json, .vercelignore, scripts/hosted_db_smoke.py, tests/test_api.py.
+- Vercel first build FAILED: current builder has Python 3.12, not 3.11. Corrected hosted runtime pin to 3.12; Docker retains 3.11. Local Neon DNS now resolves after provisioning propagation; retrying real DB smoke.
+
+### M10 Free deployment decision and publication verification
+- R21: GitHub repository https://github.com/Aarjav-333/ShramSaathi-AI verified PUBLIC, branch codex/shramsaathi-ai, three meaningful commits through f0c905f. No token shared in chat or source.
+- R22: actual browser recording assembled into submission/ShramSaathi_AI_Demo.mp4; ffprobe verifies 170.000 seconds, 7,112,361 bytes. Manual-transcript fallback and computer-generated narration explicitly disclosed. Genuine microphone sections and YouTube upload remain manual/pending.
+- R24: user selected Vercel plus hosted database and requires zero paid services. CLI login verified; account plan Hobby; Neon CLI advertises free_v3. Removed unused paid Render Blueprint. Adapting PostgreSQL and serverless PDF generation while preserving tested Docker/SQLite/WeasyPrint defaults. No paid service enabled.
+- Next: provision only the explicit free database plan, test adapters, deploy and verify the actual public URL. Hosted deployment remains unverified.
 
 ### M01 Repository inspection and planning
 - Requirements: R01, R15, R21, R26.

@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, delete, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from .database import Base, engine, SessionLocal, get_db
+from .database import Base, engine, SessionLocal, get_db, lock_transaction
 from .models import User, Employer, WorkEntry, Payment, PaymentAllocation, AuditEvent
 from .schemas import EmployerIn, WorkIn, PaymentIn, Transcript, RequestIn, GrievanceIn, SpeechIn, Correction, Confirmed, Language, Strict
 from .services import ledger as l
@@ -20,8 +20,9 @@ from .services.documents import payment_request, grievance
 
 @asynccontextmanager
 async def lifespan(app):
-    Base.metadata.create_all(engine)
     with SessionLocal.begin() as db:
+        lock_transaction(db)
+        Base.metadata.create_all(db.connection())
         if os.getenv('DEMO_SEED', 'true').lower() == 'true': l.seed(db)
         elif not db.get(User, 1): db.add(User(id=1, name='Demo worker'))
     yield
@@ -33,7 +34,11 @@ DB = Annotated[Session, Depends(get_db)]
 async def security(request: Request, call_next):
     if request.method in ('POST','PUT','PATCH','DELETE'):
         origin = request.headers.get('origin')
-        if origin and origin.rstrip('/') != str(request.base_url).rstrip('/'):
+        # Vercel terminates TLS before forwarding to the backend service.
+        # Compare host plus an allowed web scheme; never accept arbitrary origins.
+        from urllib.parse import urlsplit
+        origin_url = urlsplit(origin) if origin else None
+        if origin_url and (origin_url.scheme not in ('http', 'https') or origin_url.netloc != request.headers.get('host')):
             return JSONResponse({'error': {'code': 403, 'message': 'Cross-origin writes are disabled'}}, status_code=403)
         try: length = int(request.headers.get('content-length', '0'))
         except ValueError: return JSONResponse({'error': {'code': 400, 'message': 'Invalid content length'}}, status_code=400)

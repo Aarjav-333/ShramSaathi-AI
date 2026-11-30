@@ -2,6 +2,10 @@
 
 The deployment has one origin and one fictional user. FastAPI serves `/api/*`, compiled React assets and SPA fallback routes. The Docker runtime listens on 3000. SQLite persists in `/data` through a named Docker volume. Browser data is cached only through explicit IndexedDB storage; the service worker excludes API responses.
 
+The optional public deployment uses Vercel Services: Vite frontend plus FastAPI service, with `/api/*` routed to the backend on the same origin. Neon Free PostgreSQL provides durable storage. A transaction-scoped advisory lock serializes schema initialization, financial writes, allocation and audit appends. Connections use NullPool behind Neon's pooled endpoint. Vercel explicitly refuses ephemeral SQLite. The local Docker architecture remains unchanged.
+
+Vercel PDFs use FPDF2 and HarfBuzz with licensed bundled Noto fonts; the Docker default remains WeasyPrint. Both consume the same `report_data` derived from ledger rows. Neither renderer calls an LLM, downloads remote assets or stores generated files permanently.
+
 ## Voice-to-record flow
 
 1. User chooses a language and grants recording consent. Sarvam-configured browsers capture up to 25 seconds with MediaRecorder, send it to the backend and release memory/tracks. Otherwise Web Speech recognition provides text, subject to browser connectivity and language support.

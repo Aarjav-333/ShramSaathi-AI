@@ -59,3 +59,20 @@
 - PDF QA renderer: bundled Python import failed (no fitz). Project-local PyMuPDF installed; actual deck and two-page grievance rendered successfully. Grievance first page visually matches INR 2700/1500/1200 demo data.
 - Git secret scan before backend commit: 19 tracked files, no findings. Before frontend commit: 63 tracked files and 18 historical blobs, no findings. Pattern scans are not a guarantee of absence of every possible secret.
 - Vercel access check: **FAIL**, invalid token. Device authorization initiated. Persistent SQLite is incompatible with Functions' nonpersistent filesystem; architecture/access decision pending. No Vercel deployment claimed.
+# Free Vercel adaptation — 30 November 2026
+
+- GitHub publication verified PUBLIC with three commits through f0c905f.
+- MP4 ffprobe: 170.000 seconds, 7,112,361 bytes. Actual browser recording, visibly labelled manual transcript fallback and synthetic narration. Genuine microphone recognition remains unverified.
+- Vercel authentication PASS; Hobby plan verified. Neon resource provisioning PASS with explicit free_v3; resource inspection confirms Free. No paid service selected.
+- Local regression after PostgreSQL/PDF adapters: **29 passed, 1 skipped**, 5.69s. New FPDF2 PDF test includes Hindi/Bengali/Malayalam/Tamil witness text and checks actual balances.
+- Hosted DB smoke FAILED at DNS resolution of the newly provisioned endpoint, before any database operation. Pending remote deployment verification. GitHub auto-link during Vercel setup also failed; public repository itself exists and CLI deploy is available.
+- First Vercel build FAILED: Python 3.11 unavailable in current builder. Updated backend/.python-version to supported 3.12. DNS retest resolves Neon endpoint after propagation; hosted smoke retest pending.
+- Hosted DB retest **PASS**: real Neon seed, atomic work/payment, duplicate retry, 2700/1500/1200 totals, audit, Malayalam request, Unicode PDF and reopened application persistence. Two actual PDF pages visually inspected, including Indic witness text.
+- Second Vercel build **PASS**, public https://shramsaathi-ai.vercel.app. Unauthenticated homepage, health and dashboard HTTP 200.
+- Final Docker backend regression **30 passed**, 3.47s, including both PDF adapters. Updated requirements audit: no known vulnerabilities.
+- Public browser attempt FAILED with ECONNRESET before UI assertions. HTTP smoke FAILED because /ledger returned 404. Added Vite service SPA rewrite and static security headers; redeploy/retest pending. An overlapping QA launch was aborted to keep shared-demo mutations sequential.
+- Routing retest still 404: nested frontend/vercel.json is ignored by Services mode. Moved rewrite to root services.frontend and headers to root. Service-level regions setting failed schema validation; moved regions=[sin1] to the documented root setting. Reset call also exceeded 30-second client timeout before backend/database colocation. Retests pending.
+- Public HTTP smoke after corrected Services routing/region: **PASS**, 9.81s for the whole sequence. Homepage, SPA route, health, no-key mode, third-day totals, duplicate retry, audit, Malayalam request and actual PDF content all passed.
+- Final Docker startup smoke first raced startup and got a closed connection; no application assertion passed in that attempt. Added readiness wait to the execution sequence. `docker compose up -d --wait` then smoke **PASS**, 4.32s including readiness. Restart, readiness and persistence **PASS**, 8.25s.
+- Final MP4 reassembled with smaller subtitles; 170.00s verified and final frame visually reviewed. Actual narration listening and real speech replacement remain manual.
+

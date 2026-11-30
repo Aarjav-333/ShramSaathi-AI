@@ -2,12 +2,13 @@
 const path=require('node:path');const fs=require('node:fs');const assert=require('node:assert/strict');
 const {chromium}=require(process.env.RUNTIME_NODE_MODULES?path.join(process.env.RUNTIME_NODE_MODULES,'playwright'):'playwright');
 async function main(){
- const out=path.resolve('docs/screenshots');fs.mkdirSync(out,{recursive:true});fs.mkdirSync('tmp/qa',{recursive:true});
+ const out=path.resolve(process.env.SCREENSHOT_DIR||'docs/screenshots');fs.mkdirSync(out,{recursive:true});fs.mkdirSync('tmp/qa',{recursive:true});
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:1080},acceptDownloads:true});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.APP_URL||'http://localhost:3000';
  await context.request.post(base+'/api/demo/reset',{data:{confirmed:true}});
+ const employerId=String((await(await context.request.get(base+'/api/employers')).json())[0].id);
  await page.goto(base);await page.getByTestId('outstanding').waitFor();
  assert.match(await page.getByTestId('outstanding').innerText(),/800/);
  await page.screenshot({path:path.join(out,'dashboard-desktop.png'),fullPage:true});
@@ -50,7 +51,7 @@ async function main(){
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.getByTestId('outstanding').waitFor();
  await context.setOffline(true);await page.reload();await page.getByTestId('outstanding').waitFor();
  await page.getByRole('button',{name:'Add work manually',exact:true}).click();
- const form=page.locator('.confirmation');await form.getByRole('combobox',{name:/^Employer/}).selectOption('1');
+ const form=page.locator('.confirmation');await form.getByRole('combobox',{name:/^Employer/}).selectOption(employerId);
  await form.getByLabel('Work date',{exact:true}).fill('2026-11-30');await form.getByLabel('Agreed daily wage (₹)',{exact:true}).fill('100');await form.getByLabel('Payment received (₹)',{exact:true}).fill('0');
  await form.getByRole('button',{name:'Confirm & save',exact:true}).click();await page.getByText('1 records pending synchronisation',{exact:true}).waitFor();
  await context.setOffline(false);await page.waitForFunction(()=>document.querySelector('[data-testid="outstanding"]')?.textContent?.includes('1,300'));

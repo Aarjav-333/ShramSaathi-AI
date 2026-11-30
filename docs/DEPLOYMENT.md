@@ -1,27 +1,53 @@
-# Optional public deployment
+# Free Vercel deployment
 
-Status: configuration prepared; **no public application has been deployed or URL verified**. Hosting credentials and explicit approval for a paid public service are not available in this task. Mandatory local Docker functionality is independently tested.
+Public application: https://shramsaathi-ai.vercel.app. HTTPS homepage and database health have been verified; detailed workflow evidence is recorded in TEST_REPORT.md.
 
-Render's official documentation supports Docker web services and persistent disks on paid plans. Its free ephemeral filesystem is unsuitable for this SQLite ledger. Pricing changes; review the current account quote before purchasing. Sources verified 30 November 2026: [Docker](https://render.com/docs/docker), [persistent disks](https://render.com/docs/disks), [Blueprint schema](https://render.com/docs/blueprint-spec).
+The project uses **Vercel Hobby** and **Neon Free (free_v3)**, both verified through the authenticated CLI. No paid plan, trial, billing activation or optional AI service was enabled. Free-tier quotas may pause or limit availability; do not upgrade automatically. Official references: [Neon Free](https://neon.com/pricing), [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi), [Vercel integrations](https://vercel.com/docs/cli/integration).
 
-## Manual deployment
+## Architecture
 
-1. Publish the reviewed GitHub repository using the README commands, if authorized.
-2. Sign into Render and create a Blueprint from that repository, selecting `render.yaml`. Review the **Starter paid service and 1 GB disk** before confirming billing. Alternatively create a Docker Web Service with root `Dockerfile` and the same settings.
-3. Use one instance, `/api/health` as the health path, and `PORT=3000`. The Docker CMD runs `uvicorn backend.app.main:app --host 0.0.0.0 --port 3000 --no-access-log`.
-4. Attach a persistent disk at `/data`; set `DATABASE_URL=sqlite:////data/shramsaathi.db`. Verify the runtime UID 10001 can write the mounted directory. Do not switch to ephemeral storage to bypass a disk permission problem; arrange disk ownership through the platform's supported console and redeploy.
-5. Leave API keys absent for no-key mode. Add `SARVAM_API_KEY` and `GEMINI_API_KEY` only as backend secret environment variables if desired. Keep `ALLOW_DEMO_RESET=false` on a public instance.
-6. Render supplies the actual HTTPS URL after deployment. Record it in `submission/SUBMISSION_LINKS.md` only after opening and testing it. HTTPS is required for remote microphone permissions.
-7. Use fictional data only. The public app is a shared unauthenticated demo and allows financial writes by visitors. Keep it private for real information; disabling reset does not provide authentication.
+vercel.json defines Vite frontend and FastAPI backend services. /api/* routes to the backend; other routes go to the frontend. The hosted builder uses Python 3.12. Docker independently remains Python 3.11, SQLite and WeasyPrint on port 3000.
 
-## Public URL acceptance checks
+Neon stores the SQLAlchemy schema durably. Vercel explicitly refuses temporary SQLite. PostgreSQL transaction advisory locks preserve atomic writes and audit-head consistency. FPDF2/HarfBuzz supplies Unicode PDFs with bundled Noto fonts without Pango system dependencies.
 
-- Open homepage and `/api/health`; confirm actual frontend and healthy database.
-- Grant microphone permission manually, speak the demonstration sentence, review and confirm it.
-- Verify initial seed then third-day totals; retry one request with the same ID and check no duplicate.
-- Generate Malayalam request, download/open PDF, and check the same amount.
-- Check at 390px and on a real phone, including mic denial and fallback.
-- Restart/redeploy and verify ledger persistence on `/data`.
-- Confirm no keys in browser source/network responses and reset endpoint returns 403.
+## Deploy changes to this existing project
 
-This configuration is implemented but unverified on Render. No account creation, spending, public deployment or invented URL is implied.
+```sh
+vercel login
+vercel link --yes --project shramsaathi-ai --scope aarjav-333s-projects
+vercel deploy --prod --yes
+```
+
+The project and free database already exist. **Do not provision another database to redeploy.** Automatic GitHub linkage failed during setup, so deployment uses CLI uploads. Pushing Git alone is not currently a deployment trigger.
+
+| Production variable | Value / source |
+|---|---|
+| DATABASE_URL | Backend secret supplied by linked Neon integration |
+| PDF_RENDERER | fpdf |
+| DEMO_SEED | true |
+| ALLOW_DEMO_RESET | true: intentionally repeatable fictional public demo |
+| SARVAM_API_KEY / GEMINI_API_KEY | absent: browser/rules/template mode |
+
+For a separate owner's fresh free project, confirm a Hobby account and inspect `vercel integration add neon --help`. Provision only its explicit Free plan, currently:
+
+```sh
+vercel integration add neon --plan free_v3 --name shramsaathi-ai-db --metadata region=sin1 --metadata auth=false --no-env-pull --environment production
+vercel env add PDF_RENDERER production --value fpdf --yes
+vercel env add DEMO_SEED production --value true --yes
+vercel env add ALLOW_DEMO_RESET production --value true --yes
+vercel deploy --prod --yes
+```
+
+Stop if free provisioning is unavailable or payment is requested. Never print, commit or send database credentials in chat.
+
+## Verification
+
+```powershell
+$env:APP_URL='https://shramsaathi-ai.vercel.app'
+python scripts/container_smoke.py
+node scripts/browser_qa.cjs
+```
+
+Scripts intentionally reset and modify fictional demo data. Run sequentially, without other visitors editing simultaneously. Browser QA needs installed Edge/Playwright; see README. Test real microphone permission and speech manually, then check a reminder and PDF. Verify persistence after redeploy.
+
+The public app has no authentication: visitors share Rahim's fictional ledger, and reset is available with confirmation. Do not use real worker information. HTTPS does not provide per-worker authorization.

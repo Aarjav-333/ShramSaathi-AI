@@ -11,3 +11,5 @@ Maintain PROJECT_TRACKER.md after each meaningful milestone, test, fix and decis
 Execute core tests before P1, then clean Docker build/start/persistence checks, Git preparation, actual PDF/editable pitch deck, genuine demo video if possible, optional deployment, and final audit. Do not publish GitHub, YouTube or hosting without applicable authorization. Never invent URLs, statistics, test results, artifacts or capabilities. Document every blocked or manual step. Never commit secrets, databases, recordings, .env, dependencies or caches.
 
 No subagents are required. Make practical decisions independently. Public deployment remains a demo with no real worker data until authentication and hardening exist.
+
+User authorizes publication to Aarjav-333/ShramSaathi-AI and Vercel deployment with a hosted database. Use free services only: no paid plans, trials, billing activation, or purchases. Preserve the no-key SQLite Docker path; hosted PostgreSQL is an optional deployment adapter.

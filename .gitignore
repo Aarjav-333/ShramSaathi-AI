@@ -33,3 +33,7 @@ service-account*.json
 .codex/
 .agents/
 .playwright/
+.vercel/
+
+.vercel
+.env*

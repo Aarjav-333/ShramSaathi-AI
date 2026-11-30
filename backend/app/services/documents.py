@@ -45,6 +45,9 @@ async def payment_request(db, request):
     return {'text': text, 'language': request.language, 'source': source, 'warning': warning, 'outstanding_paise': data['employer']['outstanding_paise'], 'dates': data['dates']}
 
 def grievance(db, request):
+    if os.getenv('PDF_RENDERER') == 'fpdf':
+        from .serverless_pdf import render_grievance
+        return render_grievance(report_data(db, request.employer_id), request.witness)
     from weasyprint import HTML
     data = report_data(db, request.employer_id)
     data['witness'] = request.witness

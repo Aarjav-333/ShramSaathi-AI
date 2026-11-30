@@ -105,3 +105,14 @@ def test_pdf(client):
     text=' '.join(p.extract_text() for p in PdfReader(BytesIO(r.content)).pages)
     for expected in ['Rahim','Raju Contractor','800.00','1,800.00','1,000.00','Fictional witness','1800 42555 214']:
         assert expected in text
+
+def test_serverless_pdf(client, monkeypatch):
+    monkeypatch.setenv('PDF_RENDERER', 'fpdf')
+    response = client.post('/api/grievance/generate', json={'employer_id': 1, 'witness': 'राजू · রাজু · രാജു · ராஜு'})
+    assert response.status_code == 200 and response.content.startswith(b'%PDF')
+    from pypdf import PdfReader
+    reader = PdfReader(BytesIO(response.content))
+    content = ' '.join(page.extract_text() for page in reader.pages)
+    for value in ['Rahim', 'Raju Contractor', '800.00', '1,800.00', '1,000.00', 'PASS', '1800 42555 214']:
+        assert value in content
+    assert len(reader.pages) >= 2

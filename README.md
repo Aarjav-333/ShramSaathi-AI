@@ -4,6 +4,8 @@
 
 A working voice-first wage documentation prototype for the **Wispr Flow × Scaler Build for Bharat Hackathon**, theme **Livelihoods and Small Business**.
 
+**Public demo:** [shramsaathi-ai.vercel.app](https://shramsaathi-ai.vercel.app) · **Source:** [Aarjav-333/ShramSaathi-AI](https://github.com/Aarjav-333/ShramSaathi-AI). Vercel Hobby and Neon Free are used; no paid plan or AI key is configured. Free-tier quotas and availability apply.
+
 Informal workers often rely on spoken agreements. ShramSaathi records what a worker says, asks them to check the details, calculates unpaid wages, and prepares a multilingual payment request or a downloadable grievance statement. It does not verify employment claims, determine legal liability or promise recovery.
 
 > **Fictional single-user demonstration.** Everyone using the same server sees Rahim's records. Authentication, tenant isolation and production privacy controls are not implemented. Do not store real worker information or expose this prototype as a real worker service.
@@ -38,6 +40,7 @@ docker compose down            # stop, keep records
 - Database-grounded voice enquiries and action routing. Assistant answers currently use English.
 - Five-language payment templates, optional translation, explicit review before copy/share. Messages are never sent automatically.
 - WeasyPrint grievance PDF with employment/payments/witness details, verified Kerala assistance contact and audit result.
+- Optional Vercel adapter: persistent Neon PostgreSQL and FPDF2/HarfBuzz PDFs with bundled Noto fonts.
 - SHA-256 audit history, current financial snapshot verification, offline confirmed manual queue and cached PWA interface.
 - Fictional repeatable demo with a clearly labelled reset button.
 
@@ -116,8 +119,9 @@ Copy `.env.example` to `.env` only if needed. Never commit it. Docker Compose re
 | `DEMO_SEED` | `true` | Seed fictional records on an empty database |
 | `ALLOW_DEMO_RESET` | `true` | Allow explicit demo reset |
 | `FRONTEND_DIST` | repository `frontend/dist` | Compiled assets; Docker sets this automatically |
+| `PDF_RENDERER` | `weasyprint` | Vercel uses `fpdf`; both render real ledger data |
 
-No required environment variables. Local Uvicorn does not load `.env` automatically: export values in the shell or pass `--env-file .env`. Do not put secrets in frontend variables. Provider calls time out and visibly fall back; configured does not mean tested or available.
+No required environment variables for Docker/local startup. Vercel requires a hosted `DATABASE_URL` and `PDF_RENDERER=fpdf`; the connected free Neon integration supplies credentials server-side. Local Uvicorn does not load `.env` automatically: export values in the shell or pass `--env-file .env`. Do not put secrets in frontend variables. Provider calls time out and visibly fall back; configured does not mean tested or available. Optional AI providers may charge, so leave their keys absent for the free configuration.
 
 ## Local development
 
@@ -159,7 +163,7 @@ For browser QA install Playwright in a separate tooling directory, or set `RUNTI
 node scripts/browser_qa.cjs
 ```
 
-Actual results, failures and fixes are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md). Human microphone recognition, live paid providers, public hosting and YouTube upload are separate manual checks; automated transcript tests do not prove them.
+Actual results, failures and fixes are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md). Human microphone recognition, optional AI providers and YouTube upload are separate manual checks; automated transcript tests do not prove them.
 
 ## Privacy, integrity and limitations
 
@@ -177,13 +181,13 @@ Actual results, failures and fixes are in [docs/TEST_REPORT.md](docs/TEST_REPORT
 
 See [submission checklist](submission/SUBMISSION_CHECKLIST.md), [submission links](submission/SUBMISSION_LINKS.md), [deployment instructions](docs/DEPLOYMENT.md), and [implementation status](IMPLEMENTATION_STATUS.md). Unavailable links are marked pending. Source preparation does not imply publication.
 
-Optional Render configuration is included. Public deployment requires the owner's authorization, a suitable paid persistent disk plan and fictional data only. SQLite supports a single application instance; migrate to a managed relational database before scaling.
+The authorized public deployment uses **Vercel Hobby + Neon Free**, with frontend and API on the same HTTPS origin. PostgreSQL transaction advisory locks serialize ledger/audit writes across function instances. Docker retains SQLite, its persistent volume and WeasyPrint. The earlier unused paid Render configuration was removed in response to the free-only requirement. Never enable a paid plan, trial or billing without a new explicit instruction.
 
-If publication has not been authorized, review the repository and run:
+The public repository has already been created. To publish subsequent reviewed commits:
 
 ```sh
-gh auth login
-gh repo create ShramSaathi-AI --public --source=. --remote=origin --push
+git push origin codex/shramsaathi-ai
+vercel deploy --prod
 ```
 
 If the repository already exists, use its actual remote rather than creating a second one. See the links file for the observed publication state.
