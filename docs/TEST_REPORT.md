@@ -83,3 +83,8 @@
 - Public desktop/mobile screenshots captured under ignored tmp/qa/vercel-screenshots. Full-page captures taken while scrolled may show fixed controls at their viewport offset; actual mobile overflow assertions pass.
 - Source/history scan before deployment commit c0179f3: **88 tracked files, 79 historical blobs, 0 findings**.
 - Remaining manual checks: human microphone recognition/confirmation, synthesis listening, physical PWA install, full final-video listening, real-voice footage replacement and YouTube upload. No paid API calls tested or configured.
+
+## Final publication and artifact audit
+- Final scan: **89 tracked files and 107 historical blobs; zero findings**. Git commit 950152d and push succeeded, including the actual MP4. Deployment commit c0179f3 also pushed.
+- Required-file existence audit PASS; pitch PDF/PPTX 10 pages/slides each; final MP4 170.000s, 7,059,188 bytes. No .env file; ignored Vercel credentials confirmed excluded.
+- Both local/public demo resets PASS; 1800/1000/800 totals and absent Sarvam/Gemini keys verified. Vercel Hobby and Neon Free reconfirmed. Remaining manual tests are unchanged.

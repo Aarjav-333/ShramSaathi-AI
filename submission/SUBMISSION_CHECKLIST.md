@@ -52,8 +52,8 @@ State: working local prototype and pitch assets verified. Public GitHub and free
 | Backend-only keys / upload bounds / input validation | IMPLEMENTED; invalid type/signature/origin tests PASS |
 | Fictional single-user demo warning | PASS: UI and PDF visible |
 | Correct 2-day seed / third-day demo / reset | PASS: 1800/1000/800 then 2700/1500/1200 |
-| Secrets excluded / source and Git history scanned | PASS: deployment scan 88 files/79 historical blobs, zero findings; final artifact scan pending |
-| Meaningful staged commits | PASS: four meaningful stage commits through c0179f3; final artifact commit/push pending |
+| Secrets excluded / source and Git history scanned | PASS: final scan 89 files/107 historical blobs, zero findings |
+| Meaningful staged commits | PASS: five meaningful implementation commits through 950152d published |
 | Public GitHub repository | PASS: https://github.com/Aarjav-333/ShramSaathi-AI verified PUBLIC |
 | Comprehensive README / architecture / test report | PRESENT, updated with actual results |
 | AGENTS / tracker / implementation status | PASS: all R01-R26 reconciled, final audit and manual gaps recorded |
@@ -70,7 +70,7 @@ State: working local prototype and pitch assets verified. Public GitHub and free
 
 ## Final actions before competition submission
 
-1. Push final deployment and documentation commit after secret scan.
+1. GitHub publication and final artifact scan are complete; retain the verified public URL.
 2. Record real Hindi/English microphone segments and listen to the full <=180-second video.
 3. Upload reviewed video to YouTube as public/unlisted and verify the URL signed out.
 4. Public Vercel workflow and redeploy persistence are verified; keep free plans and fictional data only.

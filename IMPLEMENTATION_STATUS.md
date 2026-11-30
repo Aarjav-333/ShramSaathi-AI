@@ -19,4 +19,4 @@ Authoritative requirements: [PROJECT_TRACKER.md](PROJECT_TRACKER.md). Actual fai
 - PWA installation on physical devices; broad language/dialect and accessibility user testing.
 - YouTube upload: no authorized account/tool; manual upload instructions supplied. Replace typed fallback scenes with real microphone footage before claiming a live voice demo.
 - Offline audio retention, multi-profile/PIN/analytics/comprehensive auth are deferred. Public deployment is shared fictional data only.
-- Vercel automatic GitHub link failed; deployment works through CLI. Final submission commit/push is being completed; all public automated acceptance checks passed.
+- Vercel automatic GitHub link failed; deployment works through CLI. Five meaningful implementation commits through 950152d are published; all public automated acceptance checks passed. Remaining human checks and YouTube link are listed above.
