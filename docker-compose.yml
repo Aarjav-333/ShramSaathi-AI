@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: sqlite:////data/shramsaathi.db
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_TRANSLATE_MODEL: ${SARVAM_TRANSLATE_MODEL:-mayura:v1}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3-flash-preview}
+      DEMO_SEED: ${DEMO_SEED:-true}
+      ALLOW_DEMO_RESET: ${ALLOW_DEMO_RESET:-true}
+    volumes:
+      - wage_data:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  wage_data:

@@ -1,0 +1,22 @@
+# Optional paid deployment. Review billing and demo access before applying.
+services:
+  - type: web
+    name: shramsaathi-ai
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: DATABASE_URL
+        value: sqlite:////data/shramsaathi.db
+      - key: DEMO_SEED
+        value: "true"
+      - key: ALLOW_DEMO_RESET
+        value: "false"
+    disk:
+      name: wage-data
+      mountPath: /data
+      sizeGB: 1
